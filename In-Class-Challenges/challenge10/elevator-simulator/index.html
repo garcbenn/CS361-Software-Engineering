@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Elevator Simulator</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:,">
+</head>
+
+<body>
+
+    <header>
+        <h1>Elevator Simulator</h1>
+        <p>Interactive Elevator Control System</p>
+    </header>
+
+    <main class="simulator">
+
+        <!-- Building Visualization -->
+        <section class="panel building-panel">
+
+            <h2>Building View</h2>
+
+            <div class="elevator-shaft">
+
+                <div class="floor" data-floor="4">4</div>
+                <div class="floor" data-floor="3">3</div>
+                <div class="floor" data-floor="2">2</div>
+                <div class="floor" data-floor="1">1</div>
+                <div class="floor" data-floor="0">G</div>
+
+                <div id="elevator-car" class="elevator-car">
+                    <span>E</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Elevator Cabin -->
+        <section class="panel cabin-panel">
+
+            <h2>Elevator Cabin</h2>
+
+            <div class="floor-display">
+                <span id="direction-indicator">—</span>
+                <span id="current-floor">G</span>
+            </div>
+
+            <div class="door-frame">
+
+                <div class="cabin-interior">
+                    <div class="handrail"></div>
+                </div>
+
+                <div id="left-door" class="door left-door"></div>
+                <div id="right-door" class="door right-door"></div>
+
+            </div>
+
+            <div class="door-information">
+                <p>Door Status:
+                    <span id="door-status">Closed</span>
+                </p>
+
+                <p>Percent Open:
+                    <span id="door-percent">0%</span>
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Control Panel -->
+        <section class="panel control-panel">
+
+            <h2>Control Panel</h2>
+
+            <h3>Select Floor</h3>
+
+            <div class="floor-buttons">
+
+                <button class="floor-button" data-floor="4">4</button>
+                <button class="floor-button" data-floor="3">3</button>
+                <button class="floor-button" data-floor="2">2</button>
+                <button class="floor-button" data-floor="1">1</button>
+                <button class="floor-button" data-floor="0">G</button>
+
+            </div>
+
+            <h3>Door Controls</h3>
+
+            <div class="door-buttons">
+
+                <button id="open-door">
+                    ◀ ▶ Open
+                </button>
+
+                <button id="close-door">
+                    ▶ ◀ Close
+                </button>
+
+            </div>
+
+            <h3>Emergency Controls</h3>
+
+            <button id="emergency-stop" class="emergency-button">
+                Emergency Stop
+            </button>
+
+            <button id="reset-emergency" disabled>
+                Reset Emergency Stop
+            </button>
+
+        </section>
+
+        <!-- System Information -->
+        <section class="panel status-panel">
+
+            <h2>System Status</h2>
+
+            <div class="status-grid">
+
+                <p>Operating Mode:
+                    <span id="operating-mode">Normal</span>
+                </p>
+
+                <p>Motor Status:
+                    <span id="motor-status">Stopped</span>
+                </p>
+
+                <p>Destination:
+                    <span id="destination-floor">None</span>
+                </p>
+
+                <p>Position:
+                    <span id="position">0.00 m</span>
+                </p>
+
+                <p>Speed:
+                    <span id="speed">0.00 m/s</span>
+                </p>
+
+                <p>Brake:
+                    <span id="brake-status">Engaged</span>
+                </p>
+
+                <p>Pending Requests:
+                    <span id="request-queue">None</span>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Activity Log -->
+        <section class="panel log-panel">
+
+            <h2>Activity Log</h2>
+
+            <div id="activity-log" aria-live="polite">
+                <p>System initialized.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>CS 361 — In-Class Challenge 10</p>
+        <p>Educational simulation only.</p>
+    </footer>
+
+    <script type="module" src="elevator.js"></script>
+
+</body>
+</html>
